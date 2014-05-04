@@ -24,5 +24,15 @@ Well that's it for the moment. I will guide you through when the things are in m
 * API : Application programming interface
 
 ## References
-1. A. Andoni and P. Indyk,"Near-Optimal Hashing Algorithms for Approximate Nearest Neighbor in High Dimensions", Available[online]:http://people.csail.mit.edu/indyk/p117-andoni.pdf
-2. R. Rehurek, "Performance Shootout of Nearest Neighbours: Contestants", Available[online]:http://radimrehurek.com/2013/12/performance-shootout-of-nearest-neighbours-contestants/
+1. A. Andoni and P. Indyk,"Near-Optimal Hashing Algorithms for Approximate Nearest Neighbor in High Dimensions", Available[online]:[http://people.csail.mit.edu/indyk/p117-andoni.pdf](http://people.csail.mit.edu/indyk/p117-andoni.pdf)
+2. R. Rehurek, "Performance Shootout of Nearest Neighbours: Contestants", Available[online]:[http://radimrehurek.com/2013/12/performance-shootout-of-nearest-neighbours-contestants/](http://radimrehurek.com/2013/12/performance-shootout-of-nearest-neighbours-contestants/)
+
+Agonizing to death! It's something you will never want to know. Trust me.
+
+But here are some clues:
+
+* [twitter](https://twitter.com/Wmaheshakya)
+* [github](https://github.com/maheshakya)
+* [Google+](https://plus.google.com/u/0/+MaheshakyaWijewardena/about)
+* [Linkedin](http://lk.linkedin.com/pub/maheshakya-wijewardena/35/531/189/)
+* [Facebook](https://www.facebook.com/pmaheshakya)
