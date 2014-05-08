@@ -14,7 +14,7 @@ This repository contains the implementation of Aggregate operations support for 
 * In `GovernanceAggregateOperations`, these registered validators are searched using an OSGi service tracker to get the required validator and it will be used for proceeding batch operations. All batch operation are handled from this class.
 * `LifecycleAggregateOperationsService` provides a service to use these aggregate operations. Methods in that service require `BatchResourceBean` object arrays for the respective resources on which the batch operations must be performed, with other required parameters for each operation.
 
-**Class and method specific information is expressed in the comments for each of them. **
+### Class and method specific information is expressed in the comments for each of them.
 
 Running and testing.
 
