@@ -2,3 +2,4 @@ This repository contains the implementation of Aggregate operations support for 
 
 ## Design details
 
+![Basic design](  https://docs.google.com/drawings/d/1OBcYUIYWQCTWqfmOpEr9c6kAAjcM-mysaeX6N0AGkAo/pub?w=1327&h=746)
