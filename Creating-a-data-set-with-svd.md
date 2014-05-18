@@ -27,7 +27,7 @@ You can read and understand more about this decomposition method and how it work
 
 We can represent each movie from a dimension and each user corresponds to a data point in this high dimensional space. But we are not able to visualize more than three dimensions. This data can be represented by a matrix(The \\(X\\) in the above equation). A sample depiction of the matrix can may look as follows. 
 
-![user_movie_matrix](https://www.facebook.com/l.php?u=https%3A%2F%2Fdocs.google.com%2Fdrawings%2Fd%2F1oBQ7iNf-c6GCYBvalyM7HXlcscX1ATz9lQsxzpHdCyQ%2Fpub%3Fw%3D960%26h%3D720&h=9AQF9GWS6)       
+![user_movie_matrix](https://docs.google.com/drawings/d/1oBQ7iNf-c6GCYBvalyM7HXlcscX1ATz9lQsxzpHdCyQ/pub?w=960&h=720)       
 
 Because number of ratings for a movie by users is significantly low when considered with the number of users, this matrix contains a large number of empty entries. Therefore this matrix will be a very sparse matrix. Hence, approximating this matrix with a lower rank matrix is a worthwhile attempt.
 
