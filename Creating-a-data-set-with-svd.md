@@ -49,7 +49,7 @@ So the entire procedure can be boiled down to following three steps:
 
 To perform SVD on MovieLens data set and re-compose the the matrix with a lower rank, I used scipy sparse mtrix, numpy and pandas. It has been done in following steps.
 
-1. Import required packages.
+1) Import required packages.
 {% highlight python %}
 import pandas as pd
 import numpy as np
@@ -57,14 +57,14 @@ from scipy.sparse.linalg import svds
 import pickle
 {% endhighlight %}
 
-2. Load data set into a pandas data frame.
+2) Load data set into a pandas data frame.
 {% highlight python %}
 data_file = pd.read_table(r'ratings.dat', sep = '::', header=None)
 {% endhighlight %}
 
 Here, have assumed that the `ratings.dat` file from MovieLens 1M data will be in the working directory. Only reason I am using pandas data frame is its' convenience of usage. You can directly open the file and proceed. But then you will have to change following steps to adapt to method.
 
-3. Extract required meta information from the data set.
+3) Extract required meta information from the data set.
 {% highlight python %}
 users = np.unique(data_file[0])
 movies = np.unique(data_file[1])
@@ -83,7 +83,7 @@ for i in range(len(users)):
 
 As the user IDs and movie IDs are not consecutive number, a proper mapping is required. It will be used when inserting data into the matrix. At this point, you can delete the loaded data frame in order to save memory. But it is optional.
 
-4. Creating the sparse matrix and inserting data.
+4) Creating the sparse matrix and inserting data.
 {% highlight python %}
 #scipy sparse matrix to store the 1M matrix
 V = sp.lil_matrix((number_of_rows, number_of_columns))
@@ -101,7 +101,7 @@ with open('movielens_1M.pickle', 'wb') as handle:
     pickle.dump(V, handle)
 {% endhighlight %}
 
-5. Perform SVD.
+5) Perform SVD.
 {% highlight python %}
 #as these operations consume a lot of time, it's better to save processed data 
 #gets SVD components from 10M matrix
@@ -119,7 +119,7 @@ The `svds` method performs the SVD. Parameter `k` is the number of singular valu
 
 After this decomposition you will get `u`, `s` and `vt`. They have (`number of users`, `k`), (`k`, ) and (`k`, `number of movies`) shapes respectively.
 
-6. Recomposing the lower rank matrix.
+6) Recomposing the lower rank matrix.
 As `s` is a vector, we need to create a diagonal matrix form that with the diagonal containing the values of that vector. It is done as follows:
 {% highlight python %}
 s_diag_matrix = np.zeros((s.shape[0], s.shape[0]))
