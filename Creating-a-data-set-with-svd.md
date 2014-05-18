@@ -14,3 +14,6 @@ More information about this can be found in the [README](http://files.grouplens.
 
 ## A brief explanation about singular value decomposition and its' role in machine learning
 
+Singular value decomposition is a matrix factorization method. The general equation can be expressed as follows.
+
+$$M = USV^T$$
