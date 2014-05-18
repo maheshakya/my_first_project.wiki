@@ -16,4 +16,8 @@ More information about this can be found in the [README](http://files.grouplens.
 
 Singular value decomposition is a matrix factorization method. The general equation can be expressed as follows.
 
-$$M = USV^T$$
+$$X = USV^T$$
+
+Suppose \\(X\\) has \\(n\\) rows and \\(d\\) columns. \\(U\\) is a matrix whose dimensions are \\(n \times n\\), \\(V\\) is another matrix whose dimensions are \\(d \times d\\), and \\(S\\) is a matrix whose dimensions are \\(n \times d\\), the same dimensions as \\(X\\). 
+
+What is 
