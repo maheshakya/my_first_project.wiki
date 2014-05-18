@@ -25,7 +25,11 @@ You can read and understand more about this decomposition method and how it work
 
 ### What is the significance of the SVD(Singular Value Decomposition) in machine learning and what does it have to do with MovieLens data?
 
-We can represent each movie from a dimension and each user corresponds to a data point in this high dimensional space. But we are not able to visualize more than three dimensions. This data can be represented by a matrix(The \\(X\\) in the above equation). Because number of ratings for a movie by users is significantly low when considered with the number of users, this matrix contains a large number of empty entries. Therefore this matrix will be a very sparse matrix. Hence, approximating this matrix with a lower rank matrix is a worthwhile attempt.
+We can represent each movie from a dimension and each user corresponds to a data point in this high dimensional space. But we are not able to visualize more than three dimensions. This data can be represented by a matrix(The \\(X\\) in the above equation). A sample depiction of the matrix can may look as follows. 
+
+![user_movie_matrix](https://www.facebook.com/l.php?u=https%3A%2F%2Fdocs.google.com%2Fdrawings%2Fd%2F1oBQ7iNf-c6GCYBvalyM7HXlcscX1ATz9lQsxzpHdCyQ%2Fpub%3Fw%3D960%26h%3D720&h=9AQF9GWS6)       
+
+Because number of ratings for a movie by users is significantly low when considered with the number of users, this matrix contains a large number of empty entries. Therefore this matrix will be a very sparse matrix. Hence, approximating this matrix with a lower rank matrix is a worthwhile attempt.
 
 Consider the following scenario:
 
@@ -42,3 +46,97 @@ So the entire procedure can be boiled down to following three steps:
 1. Compute the SVD: \\(X = U S V^T\\).
 2. Form the matrix \\(S'\\) by keeping the k largest singular values and setting the others to zero.
 3. Form the matrix \\(X _ lr\\) by \\(X _ lr = U S' V^T\\).
+
+## Implementation
+
+To perform SVD on MovieLens data set and re-compose the the matrix with a lower rank, I used scipy sparse mtrix, numpy and pandas. It has been done in following steps.
+
+1. Import required packages.
+{% highlight python %}
+import pandas as pd
+import numpy as np
+from scipy.sparse.linalg import svds
+import pickle
+{% endhighlight %}
+
+2. Load data set into a pandas data frame.
+{% highlight python %}
+data_file = pd.read_table(r'ratings.dat', sep = '::', header=None)
+{% endhighlight %}
+
+Here, have assumed that the `ratings.dat` file from MovieLens 1M data will be in the working directory. Only reason I am using pandas data frame is its' convenience of usage. You can directly open the file and proceed. But then you will have to change following steps to adapt to method.
+
+3. Extract required meta information from the data set.
+{% highlight python %}
+users = np.unique(data_file[0])
+movies = np.unique(data_file[1])
+ 
+number_of_rows = len(users)
+number_of_columns = len(movies)
+
+movie_indices, user_indices = {}, {}
+ 
+for i in range(len(movies)):
+    movie_indices[movies.values[i]] = i
+    
+for i in range(len(users)):
+    user_indices[users.values[i]] = i
+{% endhighlight %}
+
+As the user IDs and movie IDs are not consecutive number, a proper mapping is required. It will be used when inserting data into the matrix. At this point, you can delete the loaded data frame in order to save memory. But it is optional.
+
+4. Creating the sparse matrix and inserting data.
+{% highlight python %}
+#scipy sparse matrix to store the 1M matrix
+V = sp.lil_matrix((number_of_rows, number_of_columns))
+
+#adds data into the sparse matrix
+for line in data_file.values:
+    u, i , r , gona = map(int,line)
+    V[user_indices[u], movie_indices[i]] = r
+{% endhighlight %}
+
+You can save sparse matrix `V` using `pickle` if you are willing to use it later. 
+{% highlight python %}
+#as these operations consume a lot of time, it's better to save processed data 
+with open('movielens_1M.pickle', 'wb') as handle:
+    pickle.dump(V, handle)
+{% endhighlight %}
+
+5. Perform SVD.
+{% highlight python %}
+#as these operations consume a lot of time, it's better to save processed data 
+#gets SVD components from 10M matrix
+u,s, vt = svds(V, k = 500)
+ 
+with open('movielens_1M_svd_u.pickle', 'wb') as handle:
+    pickle.dump(u, handle)
+with open('movielens_1M_svd_s.pickle', 'wb') as handle:
+    pickle.dump(s, handle)
+with open('movielens_1M_svd_vt.pickle', 'wb') as handle:
+    pickle.dump(vt, handle)
+{% endhighlight %}
+
+The `svds` method performs the SVD. Parameter `k` is the number of singular values we want to retain. Here also I have save the intermediate data using `pickle`
+
+After this decomposition you will get `u`, `s` and `vt`. They have (`number of users`, `k`), (`k`, ) and (`k`, `number of movies`) shapes respectively.
+
+6. Recomposing the lower rank matrix.
+As `s` is a vector, we need to create a diagonal matrix form that with the diagonal containing the values of that vector. It is done as follows:
+{% highlight python %}
+s_diag_matrix = np.zeros((s.shape[0], s.shape[0]))
+
+for i in range(s.shape[0], s.shape[0]):
+    s_diag_matrix[i,i] = s[i]
+{% endhighlight %}
+
+This will create a diagonal matrix. After that, all you have to do is get the matrix product of `u`, `s_diag_matix` and `vt` in that order.
+{% highlight python %}
+X_lr = np.dot(np.dot(u, s_diag_matrix), vt)
+{% endhighlight %}
+
+Now we have the lower rank approximation for \\(X\\) as (X _ lr = U S' V^T\\). Now this matrix can be used as a bench marking data set for the application.
+
+## References
+1. Dimensionality Reduction and the Singular Value Decomposition, Available[online]: [http://www.cs.carleton.edu/cs_comps/0607/recommend/recommender/svd.html](http://www.cs.carleton.edu/cs_comps/0607/recommend/recommender/svd.html)
+2. Data Mining Algorithms In R/Dimensionality Reduction/Singular Value Decomposition, Available[online]: [http://en.wikibooks.org/wiki/Data_Mining_Algorithms_In_R/Dimensionality_Reduction/Singular_Value_Decomposition](http://en.wikibooks.org/wiki/Data_Mining_Algorithms_In_R/Dimensionality_Reduction/Singular_Value_Decomposition)
