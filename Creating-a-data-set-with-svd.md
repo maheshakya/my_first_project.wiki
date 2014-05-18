@@ -1,4 +1,4 @@
-This is the second article on my Google Summer of Code project and this follows from my previous post about the description about my project: Approximate nearest neighbor search using Locality sensitive hashing. Here, I will elaborate how I created my data set for prototyping, evaluating and bench marking purposes in the project. I have used [Singular value decomposition](http://en.wikipedia.org/wiki/Singular_value_decomposition) on the [MovieLens 1M](http://grouplens.org/datasets/movielens/) data to create this sample data set.
+This is the second article on my Google Summer of Code project and this follows from my [previous post]({% post_url 2014-05-04-approximate-nearest-neighbor-search-using-lsh %}) about the description about my project: Approximate nearest neighbor search using Locality sensitive hashing. Here, I will elaborate how I created my data set for prototyping, evaluating and bench marking purposes in the project. I have used [Singular value decomposition](http://en.wikipedia.org/wiki/Singular_value_decomposition) on the [MovieLens 1M](http://grouplens.org/datasets/movielens/) data to create this sample data set.
 
 ## MovieLens 1M data
 
@@ -19,7 +19,7 @@ Singular value decomposition is a matrix factorization method. The general equat
 $$X = USV^T$$
 
 Suppose \\(X\\) has \\(n\\) rows and \\(d\\) columns. \\(U\\) is a matrix whose dimensions are \\(n \times n\\), \\(V\\) is another matrix whose dimensions are \\(d \times d\\), and \\(S\\) is a matrix whose dimensions are \\(n \times d\\), the same dimensions as \\(X\\). 
-In addition, \\(U^T U = I_n\\) and \\(V^T V = I_d\\)
+In addition, \\(U^T U = I _ n\\) and \\(V^T V = I _ d\\)
 
 You can read and understand more about this decomposition method and how it work from this [article](http://en.wikibooks.org/wiki/Data_Mining_Algorithms_In_R/Dimensionality_Reduction/Singular_Value_Decomposition).
 
@@ -41,4 +41,4 @@ So the entire procedure can be boiled down to following three steps:
 
 1. Compute the SVD: \\(X = U S V^T\\).
 2. Form the matrix \\(S'\\) by keeping the k largest singular values and setting the others to zero.
-3. Form the matrix \\(X_lr\\) by \\(X_lr = U S' V^T\\).
+3. Form the matrix \\(X _ lr\\) by \\(X _ lr = U S' V^T\\).
