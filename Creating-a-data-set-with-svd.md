@@ -19,5 +19,26 @@ Singular value decomposition is a matrix factorization method. The general equat
 $$X = USV^T$$
 
 Suppose \\(X\\) has \\(n\\) rows and \\(d\\) columns. \\(U\\) is a matrix whose dimensions are \\(n \times n\\), \\(V\\) is another matrix whose dimensions are \\(d \times d\\), and \\(S\\) is a matrix whose dimensions are \\(n \times d\\), the same dimensions as \\(X\\). 
+In addition, \\(U^T U = I_n\\) and \\(V^T V = I_d\\)
 
-What is 
+You can read and understand more about this decomposition method and how it work from this [article](http://en.wikibooks.org/wiki/Data_Mining_Algorithms_In_R/Dimensionality_Reduction/Singular_Value_Decomposition).
+
+### What is the significance of the SVD(Singular Value Decomposition) in machine learning and what does it have to do with MovieLens data?
+
+We can represent each movie from a dimension and each user corresponds to a data point in this high dimensional space. But we are not able to visualize more than three dimensions. This data can be represented by a matrix(The \\(X\\) in the above equation). Because number of ratings for a movie by users is significantly low when considered with the number of users, this matrix contains a large number of empty entries. Therefore this matrix will be a very sparse matrix. Hence, approximating this matrix with a lower rank matrix is a worthwhile attempt.
+
+Consider the following scenario:
+
+If every user who likes "movie X" also likes "movie Y", then it is possible to group them together to form an agglomerative movie or feature. After forming new features in that way, two users can be compared by analyzing their ratings for different features rather than for individual movies.
+
+In the same way different users may rate same movies similarly. So there can different types of similarities among user preferences.
+
+According to this factorization method (you might want to read more about SVD at this point from the reference I have provided earlier) the matrix \\(S\\) is a diagonal matrix containing the singular values of the matrix \\(X\\). The number of singular values is exactly equal to the rank of the matrix \\(X\\). The rank of a matrix is the number of linearly independent rows or columns in the matrix. We know that two vectors are linearly independent if they cannot be written as the sum or scalar multiple of any other vectors in that vector space. You can notice that this linear independence somehow captures the notion of a feature or agglomerative item which we try to generate from in this approach. According to the above scenario, if every user who liked "Movie X" also liked "Movie Y", then those two movie vectors would be linearly dependent and would only contribute one to the rank.
+
+So how are we to get rid of this redundant data. We can compare movies if most users who like one also like the other. In order to do that, we will keep the largest k singular values in \\(S\\). This will give us the best rank-k approximation to X. 
+
+So the entire procedure can be boiled down to following three steps:
+
+1. Compute the SVD: \\(X = U S V^T\\).
+2. Form the matrix \\(S'\\) by keeping the k largest singular values and setting the others to zero.
+3. Form the matrix \\(X_lr\\) by \\(X_lr = U S' V^T\\).
