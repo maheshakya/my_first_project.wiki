@@ -34,5 +34,9 @@ Memory consumption corresponds to the index building step in a nearest neighbor 
 These two aspects of the above mentioned ANN implementations were measured. The results are as follows.
 
 ![Memory_usage_table](https://docs.google.com/drawings/d/1gCLDnk_UJ-kk5bkY-g-jp1hnqO5GcDqusQch2OHw0VI/pub?w=668&h=468)
+
 Following graph illustrates the peak memory consumption in log scale.
 ![Peak_memory_usage](https://docs.google.com/drawings/d/1j7BjozhffmhVMbJHtymDYtlKFvxo1LQRQnHY2PHDIQU/pub?w=804&h=614)
+
+Following graph illustrates the overall memory increment in log scale.
+![Overall_memory_increment](https://docs.google.com/drawings/d/1EhBe1c45BIn5tEs6hzqF8MNMzrYs_NZEivii8Wqs0A0/pub?w=808&h=614)
