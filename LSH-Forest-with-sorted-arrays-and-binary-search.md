@@ -94,11 +94,42 @@ def simpleFunctionBisectReImplemented(sorted_array, item, h):
 
 Here I have considered a minor aspect about slicing and `startswith` in Python string. In place of `a[mid][:len(x)]==x`, I could have used `startswith` in-built function. But after a little research, it became obvious why the latter is not suitable here. `startswith` works efficiently with very long strings, but slicing has been optimized from C level for efficiency for small strings. In this application, hash strings do not have a requirement to be very long. You can read more about this from this [question](http://stackoverflow.com/questions/13270888/why-is-startswith-slower-than-slicing).
 
-The time complexity of this method is as any binary search. The number of entries `n` is the length of the array of sorted binary hashes. There are two searches in this method, but after performing it, the overall complexity will be \\(O(log_2 n)\\). (You can do the math and confirm)
+The time complexity of this method is as any binary search. The number of entries `n` is the length of the array of sorted binary hashes. There are two searches in this method, but after performing it, the overall complexity will be \\(O(log n)\\). (You can do the math and confirm)
 
-There is another binary search. It is to find the longest prefix match for a binary query string in a sorted array of binary hashes. 
+There is another binary search. It is to find the longest prefix match for a binary query string in a sorted array of binary hashes.
+{% highlight python %}
+def find_longest_prefix_match(bit_string_list, query):
+    hi = len(query)
+    lo = 0
+    
+    if len(simpleFunctionBisectReImplemented(bit_string_list, query, hi)) > 0:
+        return hi
+    
+    while lo < hi:
+        mid = (lo+hi)//2        
+        k = len(simpleFunctionBisectReImplemented(bit_string_list, query, mid))
+        if k > 0:
+            lo = mid + 1
+            res = mid
+        else:
+            hi = mid            
+        
+    return res
+{% endhighlight %}
+Time complexity of this operation is a little trickier. Binary searches on two different parameters are involved in this. The outer binary search corresponds to the length of the query string: say `v` and the inner binary search corresponds to length of the sorted array of binary hashes: say `n`. The it has a complexity of \\(logv \times logn\\). So it will be approximately \\(O(logn^K)\\) where \\(K=logv\\).
 
+That is all the basic setting required to implement LSH forest with sorted arrays and binary search. Now we can move on to the actual implementation of queries as indicated in the paper. There are two main phases described to perform queries.
 
+1. Descending phase.
+2. Asynchronous ascending phase. 
+
+In the descending phase, the longest matching hash length for a particular query is retrieved from all the tree. This step is quite straightforward as all is does is using the above described longest prefix match function on each tree. From this `max_depth` (`x` in the paper) is found.
+
+The query function accept a value for \\(c\\) (refer to the paper) as well. This determines the number of candidates returned from the function. This is \\(M\\) which is equal to \\(c \times numberOfTrees\\). In asynchronous ascend phase, starting from `x`, every matching `x` long entry from each tree is collected(in a loop). Then `x` is decreased by one. Same is done repeatedly for each tree until the required number of candidates are retrieved. Each time an entry is added, set of the candidates list is taken to ignore duplicate entries. By using [OrderedSet](http://code.activestate.com/recipes/576694/), inserted order is also maintained. During the process, the length of candidate list may grow greater than required number of candidates as it checks the number after each iteration over `x`. Therefore finally, first \\(n\\) entries are chosen from the candidate list where \\(n\\) is the required number of candidates.. As it is an ordered set, it gets the closest entries first. 
+
+\\(M >> m\\) where \\(m\\) is the actual number of neighbors required. So after selecting the candidates, a true distance measure will be used to determine the actual neighbors. This will be done later as the project proceeds. The current implementation will be used to perform the tasks in the [evaluation criteria]({% post_url 2014-05-25-performance-evaluation-of-approximate-nearest-neighbor-search-implementations---part-1 %}) that I have discussed in my earlier post. 
+
+In my next post I will illustrate how the various versions of LSH forest performs and a comparison with other ANN implementations. 
 
 ### Acronyms
 
