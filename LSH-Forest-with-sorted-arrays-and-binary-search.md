@@ -4,6 +4,25 @@ In general, the data structure used to implement LSH forest is a [prefix tree](h
 
 ## How it is done
 
+This implementation follows every design aspect suggested in the LSH forest paper except the data structure. LSH_forest is a class which has the initialization method as follows:
+{% highlight python %}
+    def __init__(self, max_label_length = 32, number_of_trees = 5):
+        self.max_label_length = max_label_length
+        self.number_of_trees = number_of_trees
+        self.random_state = np.random.RandomState(seed=1)
+{% endhighlight %}
+numpy has been used and imported as `np`. Variable names are as same as the names in the paper. 
+
+In a normal LSH based nearest neighbor search, there are two main operations. 
+
+1. Building index
+2. Queries
+
+### Building index
+
+First stage of building index is hashing the data point in the data set passed into the function. [Random projection](http://en.wikipedia.org/wiki/Locality-sensitive_hashing#Random_projection) has been used as the hashing algorithm(It belongs to LSH family).
+
+
 ### Acronyms
 
 1. LSH : Locality Sensitive Hashing
