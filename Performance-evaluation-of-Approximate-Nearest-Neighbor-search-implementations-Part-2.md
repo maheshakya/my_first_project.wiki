@@ -50,3 +50,7 @@ In addition to precision and query speed, measure of indexing speed has a major 
 
 In my next post, I will discuss about the implementation of LSH forest in detail and how ANN methods will be implemented in scikit-learn.
 
+### Acronyms:
+
+1. ANN : Approximate Nearest Neighbors
+2. LSH : Locality Sensitive Hashing
