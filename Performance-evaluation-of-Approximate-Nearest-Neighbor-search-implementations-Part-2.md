@@ -30,3 +30,6 @@ The same data set which has been prepared using [singular value decomposition on
 
 The next section of this post illustrates the performance comparisons among ANNOY, FLANN, LSH forest and KGraph. Precision vs. time graphs are used for this comparison. 
 ![precision vs time LSHF and ANNOY](https://docs.google.com/drawings/d/1Lx8jRYyGbHBD8JzCG_0-HpO14fXyu-pMcto26gsa5zw/pub?w=960&h=720)
+![precision vs time FLANN & LSHF](https://docs.google.com/drawings/d/1kfUAr2W6WP_OL4l_vGZ-zaEXirG0jstFkk-r2TAH6rU/pub?w=960&h=720)
+Comparing ANNOY, FLANN and LSHF in one place:
+![precision vs time LSHF, ANNOY & FLANN](https://docs.google.com/drawings/d/1EQTMURuWB7hjoi9r0sGS2Z-IqL_Z_4kg7K5hC6sSt-g/pub?w=960&h=720)
