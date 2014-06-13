@@ -38,3 +38,5 @@ KGraph has a significantly higher precision rate than other ANN implementations.
 ![precision vs time LSHF & KGraph](https://docs.google.com/drawings/d/1HRED65X5AlRuYIo1YaeU6D6ouVufdD8N3v1FFldNESg/pub?w=960&h=720) 
 
 One of the main considerations of these evaluations is the maintainability of the code. Therefore, any implementation which goes into [scikit-learn](http://scikit-learn.org/stable/) should have reasonably less complex code. Both FLANN and KGraph use complex data structures and algorithms to achieve higher speeds. ANNOY has a reasonably passable precision-query speed combination with a less complex implementation. Our current implementation of LSH forest has been able to beat ANNOY in precision-query speed comparison. 
+
+## Indexing speeds of ANN implementations
