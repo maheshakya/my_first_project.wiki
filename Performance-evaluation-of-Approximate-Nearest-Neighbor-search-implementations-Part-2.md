@@ -23,7 +23,5 @@ In these precision tests, all the those factors but `c` are fixed to constant va
 * Lower bound = 4
 
 The same data set which has been prepared using [singular value decomposition on movielens data]({% post_url 2014-05-18-preparing-a-bench-marking-data-set-using-singula-value-decomposition-on-movielens-data %}) is used in all of these tests. Following are the resulting graphs of the performance of LSH forest. 
-
-![precision_vs_c and precision_vs_time in LSHF](https://docs.google.com/drawings/d/1mBJ1y_VLUvaDzDFiroh_7qRSAkDKV01NPRb2gASMf_A/pub?w=953&h=403) 
-
+![precision vs c LSHF](https://docs.google.com/drawings/d/14CLx4l4VNxJzINJUurlSsrXGl9iWH9fjVH1OideeVO0/pub?w=960&h=720)
 
