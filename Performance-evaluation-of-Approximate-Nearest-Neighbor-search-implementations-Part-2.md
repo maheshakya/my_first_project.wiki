@@ -33,3 +33,6 @@ The next section of this post illustrates the performance comparisons among ANNO
 ![precision vs time FLANN & LSHF](https://docs.google.com/drawings/d/1kfUAr2W6WP_OL4l_vGZ-zaEXirG0jstFkk-r2TAH6rU/pub?w=960&h=720)
 Comparing ANNOY, FLANN and LSHF in one place:
 ![precision vs time LSHF, ANNOY & FLANN](https://docs.google.com/drawings/d/1EQTMURuWB7hjoi9r0sGS2Z-IqL_Z_4kg7K5hC6sSt-g/pub?w=960&h=720)
+
+KGraph has a significantly higher precision rate than other ANN implementations.(Rather than approximating, it give the actual nearest neighbors according the KGraph documentation)
+![precision vs time LSHF & KGraph](https://docs.google.com/drawings/d/1HRED65X5AlRuYIo1YaeU6D6ouVufdD8N3v1FFldNESg/pub?w=960&h=720) 
