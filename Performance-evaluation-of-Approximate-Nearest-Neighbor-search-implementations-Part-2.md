@@ -22,11 +22,11 @@ In these precision tests, all the those factors but `c` are fixed to constant va
 * Maximum hash length = 32
 * Lower bound = 4
 
-The same data set which has been prepared using [singular value decomposition on movielens data]({% post_url 2014-05-18-preparing-a-bench-marking-data-set-using-singula-value-decomposition-on-movielens-data %}) is used in all of these tests. Following are the resulting graphs of the performance of LSH forest. 
+The same data set which has been prepared using [singular value decomposition on movielens data]({% post_url 2014-05-18-preparing-a-bench-marking-data-set-using-singula-value-decomposition-on-movielens-data %}) is used in all of these tests. Following are the resulting graphs of the performance of LSH forest. Time is measured in seconds.
 ![precision vs c LSHF](https://docs.google.com/drawings/d/14CLx4l4VNxJzINJUurlSsrXGl9iWH9fjVH1OideeVO0/pub?w=960&h=720)
 ![precision vs time LSHF](https://docs.google.com/drawings/d/1Qr0bHs9Q9pnoszRn-PgGEC5mFMNhwQzqkJ4K4vHYjCw/pub?w=960&h=720)
 ![precision vs number of candidates LSHF](https://docs.google.com/drawings/d/1EPkeWOfMt7y6_nKk0StNri71xkrwEtoX-8TySqmM8tk/pub?w=960&h=720)
 ![number of candidates vs c LSHF](https://docs.google.com/drawings/d/1klhtpde7N5YLHuCZHX6ekTEuD54IPVM5Tgltj5Xukqk/pub?w=960&h=720)
 
 The next section of this post illustrates the performance comparisons among ANNOY, FLANN, LSH forest and KGraph. Precision vs. time graphs are used for this comparison. 
-![precision vs time LSHF vs ANNOY](https://docs.google.com/drawings/d/1LfTw5SiV86CjATx7e392f_CFUTPUJ0BwSNIl9fdhU9Q/pub?w=960&h=720) 
+![precision vs time LSHF and ANNOY](https://docs.google.com/drawings/d/1Lx8jRYyGbHBD8JzCG_0-HpO14fXyu-pMcto26gsa5zw/pub?w=960&h=720)
