@@ -3,6 +3,8 @@ In order to get LSH forest approximate nearest neighbor search method into a com
 1. Memory usage of the data structure.
 2. Speed of queries.
 
-Let's discuss these two case separately.
+Let's discuss these two case separately in detail.
 
 ## Optimizations on memory usage
+
+In the [previous post about the implementation of the LSH forest]({% post_url 2014-06-01-lsh-forest-with-sorted-arrays-and-binary-search %})
