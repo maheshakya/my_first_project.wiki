@@ -12,4 +12,6 @@ Following configuration of the LSH forest has been selected for this illustratio
 
 You can get an idea of these parameters from my previous article on the LSH forest[previous article on the LSH forest]({% post_url 2014-06-01-lsh-forest-with-sorted-arrays-and-binary-search %})
 
-The following illustrations show the convergence of data points towards the query point as the considered hash length is increased. The important fact I want to emphasize here is that candidates chosen by matching the most significant hash bits converge into the actual data point we are interested in. This happens because of the [amplification property](http://en.wikipedia.org/wiki/Locality-sensitive_hashing#Amplification) of Locality sensitive hashing. 
+The following illustrations show the convergence of data points towards the query point as the considered hash length is increased. The important fact I want to emphasize here is that candidates chosen by matching the most significant hash bits converge into the actual data point we are interested in. This happens because of the [amplification property](http://en.wikipedia.org/wiki/Locality-sensitive_hashing#Amplification) of Locality sensitive hashing algorithm. 
+
+![hash_length_0](https://docs.google.com/drawings/d/1R8cajY5tZMxy9Q2_JlPCB2UV3FX8Uifw6tY57kY14Uk/pub?w=960&h=720)
