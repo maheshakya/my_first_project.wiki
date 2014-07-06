@@ -27,5 +27,4 @@ The following illustrations show the convergence of data points towards the quer
 
 Only if the required number of candidates are not reached during the early sweeps, the algorithm will search for more candidates in smaller matching hash lengths. The the best neighbors are selected from that set of candidates by calculating the actual distance. 
 
-In my next post I will enlighten you about the subtle optimizations done one the LSH forest data structure to find the best candidates at a maximum speed.
- 
+In my next post, I will enlighten you about the subtle optimizations done on the LSH forest data structure to find the best candidates at a maximum speed.
