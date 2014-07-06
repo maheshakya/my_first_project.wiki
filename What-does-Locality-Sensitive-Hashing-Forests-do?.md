@@ -16,4 +16,4 @@ The following illustrations show the convergence of data points towards the quer
 
 (Beware! The query point is in RED)
 ![hash_length_0](https://docs.google.com/drawings/d/1R8cajY5tZMxy9Q2_JlPCB2UV3FX8Uifw6tY57kY14Uk/pub?w=960&h=720)
-> hash length = 0 <
+<div style="text-align:center;">hash length = 0<div>
