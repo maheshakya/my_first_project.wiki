@@ -3,8 +3,15 @@ In order to get LSH forest approximate nearest neighbor search method into a com
 1. Memory usage of the data structure.
 2. Speed of queries.
 
-Let's discuss these two case separately in detail.
+Let's discuss these two cases separately in detail. Remember that there will always be a trade off between memory and speed.
 
 ## Optimizations on memory usage
 
-In the [previous post about the implementation of the LSH forest]({% post_url 2014-06-01-lsh-forest-with-sorted-arrays-and-binary-search %})
+In the [previous post about the implementation of the LSH forest]({% post_url 2014-06-01-lsh-forest-with-sorted-arrays-and-binary-search %}), I have explained how the basic data structure and the functions. Some of the optimizations caused obvious changes in those functions. First of all, I need to mention that this data structure stores the entire data set fitted because it will be required to calculate the actual distances of the candidates. So the memory consumption is usually predominated by the size of the data set. LSH Forest data structure does not have control over this. Only thing that can be controlled from the data structure is the set of hashes of the data points. 
+
+Current data structure maintains a fixed length hash(but user can define that length at the time of initialization). Hashes are comprised of binary values (`1`s and `0`s). At the moment, these hashes are stored as binary strings. 
+
+One of the optimizations which can be done to maintain a more compact index for hashes is using the equivalent integer of the binary strings. For an example, string `001110` can be represented as `14`. For very large data sets with very high dimensions, this technique will hold no effect as the improvement on the memory usage of hash indices is insignificant when compared to the memory required to store the data set. 
+
+As I have mentioned earlier, there is always a cost for every optimization. Here we have to trade off speed for improved memory consumption. 
+
