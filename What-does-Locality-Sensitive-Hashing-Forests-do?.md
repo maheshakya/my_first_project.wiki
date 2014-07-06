@@ -5,9 +5,11 @@ For this task, I decided to use a randomly generated dataset of the sample size 
 Following configuration of the LSH forest has been selected for this illustration. 
 
 * Number of trees = 1
-* Maximum hash length = 32
+* Hash length= 32
 * c = 1
 * lower bound hash length at termination = 4
 * Expecting number of neighbors = 10
 
 You can get an idea of these parameters from my previous article on the LSH forest[previous article on the LSH forest]({% post_url 2014-06-01-lsh-forest-with-sorted-arrays-and-binary-search %})
+
+The following illustrations show the convergence of data points towards the query point as the considered hash length is increased. The important fact I want to emphasize here is that candidates chosen by matching the most significant hash bits converge into the actual data point we are interested in. This happens because of the [amplification property](http://en.wikipedia.org/wiki/Locality-sensitive_hashing#Amplification) of Locality sensitive hashing. 
