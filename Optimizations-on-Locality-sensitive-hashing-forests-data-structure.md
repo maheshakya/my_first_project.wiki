@@ -46,3 +46,22 @@ It is an obvious fact that as the number of candidates for the nearest neighbors
 ![synchronous ascend phase](https://docs.google.com/drawings/d/1Q9ocBPxZzdvTEjP-Byw-OwXbBfPKwpBt-XV3_Fsmsqw/pub?w=946&h=386)
 In the above function, one of the terminating conditions of the candidate search is maximum depth reaching 0 (The while loop runs until `x > 0`). But it should not necessarily run until maximum depth reaches 0 because we are looking for most viable candidates. It is known fact that for smaller matching hash lengths, it is unlikely to have a large similarity between two data points. Therefore, as the considered hash length is decreased, eligibility of the candidates we get is also decreased. Thus having a lower bound on the maximum depth will set a bound to candidates we collect. It decreases the probability of having irrelevant candidates. 
 So this can be done by setting `x > lower_bound` in the while loop for some value of `lower_bound > 0`. But there is a risk of not retrieving the required number of neighbors for very small data sets because the the candidate search may terminate before it acquires the required number of candidates. Therefore user should be aware of a suitable `lower_bound` for the queries at the time of initialization.  
+
+### Optimizations on the implementation
+
+I have indicated that `bisect` operations comes with Python are faster for small lists but as the size of the list grow numpy `searchsorted` functions becomes faster. In my previous implementation, I have used an alternative version of `bisect_right` function as it does not fulfill the requirement of finding the right most index for a particular hash length in a sorted array(Please refer to my [previous post]({% post_url 2014-06-01-lsh-forest-with-sorted-arrays-and-binary-search %})if things are not clear). But we cannot create an alternative version of numpy `searchsorted` function, therefore a suitable transformation is required on the hash itself.
+
+Suppose we have a binary hash `item = 001110`. What we need is the largest number with the first 4 bits being the same as `item`. `001111` suffices this requirement. So the transformation needed is replacing the last 2 bits with 1s. 
+{% highlight python %}
+def transform_right(item, h, hash_size):
+    transformed_item = item[:h] + "".join(['1' for i in range(hash_size - h)])
+    return transformed_right
+{% endhighlight %}
+
+The transformation needed to get the left most index is simple. This is `001100` which is last two bits replaced by 0s. This is same as having `0011`. Therefore only a string slicing operation `item[:4]` will do the the job. 
+
+It gets more complicated when it comes to integer hashes. We can simply perform the integer transformation of binary strings.
+{% highlight python %}
+int_tranformation = int(binary_hash, 2)
+{% endhighlight %}
+But this is a very expensive operation.
