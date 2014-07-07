@@ -119,7 +119,3 @@ Suppose the hash length is 3. Then the bit combinations are
 | [1, 0, 1]  |    5    |
 | [1, 1, 0]  |    6    |
 | [1, 1, 1]  |    7    |
-
-
-[0, 0, 1] : 1
-[0,  
