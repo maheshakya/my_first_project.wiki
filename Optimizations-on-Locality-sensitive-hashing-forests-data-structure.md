@@ -83,4 +83,19 @@ def _generate_masks(hash_size):
         right_masks.append(right_mask)
     return left_masks, right_masks
 {% endhighlight %}
-Then the masks will be applied with the integer hashes.
+These masks will be generated at the indexing time. Then the masks will be applied with the integer hashes.
+{% highlight python %}
+def apply_masks(item, left_masks, right_masks, h):
+    item_left = item & left_masks[h]
+    item_right = item | right_masks[h]
+    return item_left, item_right
+{% endhighlight %}
+The left most and right most indices of a sorted array can be obtained in the following fashion.
+{% highlight python %}
+import numpy as np
+def apply_masks(sorted_array, item_left, item_right):
+    left_index = np.searchsorted(sorted_array, item_left)
+    right_index = np.searchsorted(sorted_array, item_right, side = 'right')
+    return np.arange(left_index, right_index)
+{% endhighlight %}
+
