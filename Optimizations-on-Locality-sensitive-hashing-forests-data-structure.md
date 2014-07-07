@@ -112,4 +112,31 @@ Suppose the hash length is 3. Then the bit combinations are:
 
 Then it will be only a matter of a dictionary look-up. Once an integer is required for a particular hash bit array, it can be retrieved directly from the dictionary. 
 
-The implementation of this type of hash is a bit tricky. Typically in LSH forests, the maximum hash length will be 32. Then the size of the dictionary will be \\(2^32 = 4294967296\\). 
+The implementation of this type of hash is a bit tricky. Typically in LSH forests, the maximum hash length will be 32. Then the size of the dictionary will be \\(2^n = 4294967296\\) where \\(n = 32\\). This is an extremely infeasible size to hold in the memory(May require tens of Gigabytes). But when \\(n = 16\\), the size becomes \\(65536\\). This is a very normal size which can be easily stored in the memory. Therefore we use two caches of size 16. 
+
+First a list for digits `0` and `1` is created.
+{% highlight python %}
+digits = ['0', '1']
+{% endhighlight %}
+The the cache is created as follows.
+{% highlight python %}
+import itertools
+
+cache_N = 32 / 2
+c = 2 ** cache_N # compute once
+
+cache = {
+   tuple(x): int("".join([digits[y] for y in x]),2)
+   for x in itertools.product((0,1), repeat=cache_N)
+}
+{% endhighlight %}
+
+Suppose `item` is a list of length 32 with binary values(0s and 1s). Then we can obtain the corresponding integer for that `item` as follows:
+{% highlight python %}
+xx = tuple(item)
+int_item = cache[xx[:16]] * c + cache[xx[16:]]
+{% endhighlight %}
+
+This technique can be used in queries to obtain a significant improvement in speed assuming that the user is ready to sacrifice a portion of the memory.
+
+Performance of all these techniques were measured using Pythons' `line_profiler` and `memory_profiler`. In my next post, I will explain concisely how these tools have been used to evaluate these implementations.
