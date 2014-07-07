@@ -103,11 +103,11 @@ As the masks are precomputed, the speed overhead at the query time is minimum in
 
 ### Cached hash
 
-This is method which guarantees a significant speed up in the queries with expense of index building speed. At the indexing time, we can create a dictionary with key being arrays of hashed bits and the values being the corresponding integers. The number of items in the dictionary is number of combinations for a particular hash length.
+This is method which guarantees a significant speed up in the queries with expense of index building speed. At the indexing time, we can create a dictionary with key being arrays of hashed bits and the values being the corresponding integers. The number of items in the dictionary is the number of combinations for a particular hash length.
 
 Example:
 
-Suppose the hash length is 3. Then the bit combinations are 
+Suppose the hash length is 3. Then the bit combinations are:
 
 | Bit array  | Integer |
 |------------|---------|
@@ -119,3 +119,7 @@ Suppose the hash length is 3. Then the bit combinations are
 | [1, 0, 1]  |    5    |
 | [1, 1, 0]  |    6    |
 | [1, 1, 1]  |    7    |
+
+Then it will be only a matter of a dictionary look-up. Once an integer is required for a particular hash bit array, it can be retrieved directly from the dictionary. 
+
+The implementation of this type of hash is a bit tricky. Typically in LSH forests, the maximum hash length will be 32. Then the size of the dictionary will be \\(2^32 = 4294967296\\). 
