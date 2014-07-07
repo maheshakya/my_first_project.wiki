@@ -99,3 +99,27 @@ def apply_masks(sorted_array, item_left, item_right):
     return np.arange(left_index, right_index)
 {% endhighlight %}
 
+As the masks are precomputed, the speed overhead at the query time is minimum in this approach. But still there is a little overhead in this approach because original hashed binary number are stored in an array and those numbers need to be concatenated and converted to obtain the corresponding integers. If the integers are cached this overhead will be eliminated.
+
+### Cached hash
+
+This is method which guarantees a significant speed up in the queries with expense of index building speed. At the indexing time, we can create a dictionary with key being arrays of hashed bits and the values being the corresponding integers. The number of items in the dictionary is number of combinations for a particular hash length.
+
+Example:
+
+Suppose the hash length is 3. Then the bit combinations are 
+
+| Bit array  | Integer |
+|------------|---------|
+| [0, 0, 0]  |    0    | 
+| [0, 0, 1]  |    1    |
+| [0, 1, 0]  |    2    |
+| [0, 1, 1]  |    3    |
+| [1, 0, 0]  |    4    |
+| [1, 0, 1]  |    5    |
+| [1, 1, 0]  |    6    |
+| [1, 1, 1]  |    7    |
+
+
+[0, 0, 1] : 1
+[0,  
