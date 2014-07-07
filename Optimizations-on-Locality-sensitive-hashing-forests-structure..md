@@ -18,3 +18,13 @@ As I have mentioned earlier, there is always a cost for every optimization. Here
 In the next section, I will explain how this extra overhead can be minimized using a trick, but the fact that "you cannot eliminate the memory speed trade-off completely" holds.
 
 ## Optimizations on query speeds
+
+(I strongly recommend you to go through the [LSH forest paper](http://ilpubs.stanford.edu:8090/678/1/2005-14.pdf) before reading the following section because the description involves terms directly taken from the paper)
+
+I was hapless at the beginning, because the query speeds of the implemented LSH forest structure were not at a competitive state to challenge the other approximate nearest neighbor search implementations. But with the help of my project mentors, I was able to get over with this issue.
+
+### Optimizations on the algorithm
+
+In the initial implementation, binary hash: \\(g(p)\\) for each tree is computed during the **synchronous ascending** phase when it was required. This causes a great overhead because each time it is computed, the LSH function has to be performed on the query vector. For _Random projections_, it is a dot product and it is an expensive operation for large vectors. 
+![descending phase for a single tree](https://docs.google.com/drawings/d/1DCy4UsrJo1FXigeZvXeDzPEs_xsZ4AYgZfqERCjBujA/pub?w=960&h=720)
+Computing the binary hashes for each tree in advance and storing them is a reliable solution for this issue. The algorithm descend needs to be performed on each tree to find the longest matching hash length
