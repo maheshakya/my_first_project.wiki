@@ -28,6 +28,7 @@ I was hapless at the beginning, because the query speeds of the implemented LSH 
 In the initial implementation, binary hash: \\(g(p)\\) for each tree is computed during the **synchronous ascending** phase when it was required. This causes a great overhead because each time it is computed, the LSH function has to be performed on the query vector. For _Random projections_, it is a dot product and it is an expensive operation for large vectors. 
 ![descending phase for a single tree](https://docs.google.com/drawings/d/1DCy4UsrJo1FXigeZvXeDzPEs_xsZ4AYgZfqERCjBujA/pub?w=960&h=720)
 Computing the binary hashes for each tree in advance and storing them is a reliable solution for this issue. The algorithm descend needs to be performed on each tree to find the longest matching hash length. So the above algorithm will iterate over the number of trees in the forest. For each iteration, the binary hash of the query is calculated and stored as follows. This does not consume much memory because the number of trees is small(typically 10). 
+
 {% highlight python %}
 def descend(query, hash_functions, trees):
     bin_queries = []
@@ -40,3 +41,6 @@ def descend(query, hash_functions, trees):
         bin_queries.append(bin_query)
     return max_depth, binary_queries
 {% endhighlight %}
+
+It is an obvious fact that as the number of candidates for the nearest neighbors grows the number of actual distance calculations grows proportionally. This computation is also an expensive operation when compared with the other operations in the LSH forest structure. So limiting the number of candidates is also a passable optimization which can be done with respect to the algorithm.
+![synchronous ascend phase](https://docs.google.com/drawings/d/1Q9ocBPxZzdvTEjP-Byw-OwXbBfPKwpBt-XV3_Fsmsqw/pub?w=946&h=386)
