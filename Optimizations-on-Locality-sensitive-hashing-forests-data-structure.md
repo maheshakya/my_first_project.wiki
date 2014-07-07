@@ -108,17 +108,7 @@ This is method which guarantees a significant speed up in the queries with expen
 Example:
 
 Suppose the hash length is 3. Then the bit combinations are:
-
-| Bit array  | Integer |
-|------------|---------|
-| [0, 0, 0]  |    0    | 
-| [0, 0, 1]  |    1    |
-| [0, 1, 0]  |    2    |
-| [0, 1, 1]  |    3    |
-| [1, 0, 0]  |    4    |
-| [1, 0, 1]  |    5    |
-| [1, 1, 0]  |    6    |
-| [1, 1, 1]  |    7    |
+![hash_bit_table](https://docs.google.com/drawings/d/1hiUf22xhydYwCedrn0QChcB8yGcv7C1puW0Y1a_n8ZI/pub?w=882&h=384)
 
 Then it will be only a matter of a dictionary look-up. Once an integer is required for a particular hash bit array, it can be retrieved directly from the dictionary. 
 
