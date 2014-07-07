@@ -13,5 +13,5 @@ Current data structure maintains a fixed length hash(but user can define that le
 
 One of the optimizations which can be done to maintain a more compact index for hashes is using the equivalent integer of the binary strings. For an example, string `001110` can be represented as `14`. For very large data sets with very high dimensions, this technique will hold no effect as the improvement on the memory usage of hash indices is insignificant when compared to the memory required to store the data set. 
 
-As I have mentioned earlier, there is always a cost for every optimization. Here we have to trade off speed for improved memory consumption. 
+As I have mentioned earlier, there is always a cost for every optimization. Here we have to trade off speed for improved memory consumption. The LSH algorithm is applied to a single data point up to the number hash length required. In the default case, there will be `32` hashes per a single data point in a single tree and those hashed values have to be concatenated in order to create \\(g(p)\\)(refer to the [LSH Forest paper](http://ilpubs.stanford.edu:8090/678/1/2005-14.pdf))
 
