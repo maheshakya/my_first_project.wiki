@@ -105,7 +105,7 @@ Testing `insert` is somewhat similar to testing `fit` because what we have to en
     assert_equal(lshf._trees.shape[1], samples+1)
 {% endhighlight %}
 
-## Testing for accuracy variation with parameters
+## Testing accuracy variation with parameters
 
 The accuracy of the results obtained from the queries depends on two major parameters.
 
@@ -114,7 +114,7 @@ The accuracy of the results obtained from the queries depends on two major param
 
 Separate tests have been written to ensure that the accuracy variation is correct with these parameter variation.
 
-### Testing accuracy against the `c` variation
+### Testing accuracy against `c` variation
 
 Accuracy should be in an increasing order as the value of `c` is raised. Here, the average accuracy is calculated for different `c` values. 
 {% highlight python %}
@@ -128,7 +128,7 @@ Then the calculated accuracy values of each `c` value is stored in an array. Fol
 
 ### Testing accuracy against `n_trees` variation
 
-This is as almost same as the above test. First `n_trees` are stored in the ascending order.
+This is as almost same as the above test. First, `n_trees` are stored in the ascending order.
 {% highlight python %}
     n_trees = np.array([1, 10, 100])
 {% endhighlight %}
