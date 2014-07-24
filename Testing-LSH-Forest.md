@@ -7,3 +7,4 @@ scikit-learn provides a nice set testing tools for this task. It is elaborated i
 
 ## Testing individual functions
 
+### Testing `fit` function
