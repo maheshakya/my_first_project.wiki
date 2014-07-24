@@ -3,11 +3,11 @@ There are two types of tests to perform in order to ensure the correct functiona
 1. Tests for individual functions of the LSHForest class.
 2. Tests for accuracy variation with parameters of implementation.
 
-scikit-learn provides a nice set testing tools for this task. It is elaborated in the [utilities for developers](http://scikit-learn.org/stable/developers/utilities.html) section. I have used following assertions which were imported from `sklearn.utils.testing`.
+scikit-learn provides a nice set testing tools for this task. It is elaborated in the [utilities for developers](http://scikit-learn.org/stable/developers/utilities.html) section. I have used following assertions which were imported from `sklearn.utils.testing`. Note that `numpy` as import as `np`.
 
-1. `assert_array_equal`
-2. `assert_equal`
-3. `assert_raises'
+1. `assert_array_equal` - Compares each element in an array.
+2. `assert_equal` - Compares two values.
+3. `assert_raises` - Checks whether the given type of error is raised.
 
 ## Testing individual functions
 
@@ -19,6 +19,88 @@ Suppose we initialize a LSHForest as `lshf = LSHForest()`
 
 If the estimator is not fitted with a proper data, it will produce a value error and it is testes as follows:
 {% highlight python %}
+    X = np.random.rand(samples, dim)
+    lshf = LSHForest(n_trees=n_trees)
+    lshf.fit(X)
+{% endhighlight %}
+We define the sample size and the dimension of the dataset as `samples` and `dim` respectively and the number of trees in the LSH forest as `n_trees`.
+{% highlight python %}
     # Test whether a value error is raised when X=None
     assert_raises(ValueError, lshf.fit, None)
+{% endhighlight %}
+Then after fitting the estimator, following assertions should hold true.
+{% highlight python %}
+    # _input_array = X
+    assert_array_equal(X, lshf._input_array)
+    # A hash function g(p) for each tree
+    assert_equal(n_trees, lshf.hash_functions_.shape[0])
+    # Hash length = 32
+    assert_equal(32, lshf.hash_functions_.shape[1])
+    # Number of trees in the forest
+    assert_equal(n_trees, lshf._trees.shape[0])
+    # Each tree has entries for every data point
+    assert_equal(samples, lshf._trees.shape[1])
+    # Original indices after sorting the hashes
+    assert_equal(n_trees, lshf._original_indices.shape[0])
+    # Each set of original indices in a tree has entries for every data point
+    assert_equal(samples, lshf._original_indices.shape[1])
+{% endhighlight %}
+
+All the other tests for functions also contain the tests for valid arguments, therefore I am not going to describe them in those sections.
+
+### Testing `kneighbors` function
+
+`kneighbors` tests are based on the number of neighbors returned, neighbors for a single data point and multiple data points.
+
+We define the required number of neighbors as `n_neighbors` and crate a LSHForest.
+{% highlight python %}
+    n_neighbors = np.random.randint(0, samples)
+    point = X[np.random.randint(0, samples)]
+    neighbors = lshf.kneighbors(point, n_neighbors=n_neighbors,
+                                return_distance=False)
+    # Desired number of neighbors should be returned.
+    assert_equal(neighbors.shape[1], n_neighbors)
+{% endhighlight %}
+For multiple data points, we define number of points as `n_points`:
+{% highlight python %}
+    points = X[np.random.randint(0, samples, n_points)]
+    neighbors = lshf.kneighbors(points, n_neighbors=1,
+                                return_distance=False)
+    assert_equal(neighbors.shape[0], n_points)
+{% endhighlight %}
+The above tests ensures that the maximum hash length is also exhausted because the data points in the same data set are used in queries. But to ensure that hash lengths less than the maximum hash length also get involved, there is another test. 
+{% highlight python %}
+    # Test random point(not in the data set)
+    point = np.random.randn(dim)
+    lshf.kneighbors(point, n_neighbors=1,
+                    return_distance=False)
+{% endhighlight %}
+
+### Testing distances of the `kneighbors` function
+
+Returned distances should be in sorted order, therefore it is tested as follows:
+Suppose `distances` is the returned distances from the `kneighbors` function when the `return_distances` parameter is set to `True`.
+{% highlight python %}
+    assert_array_equal(distances[0], np.sort(distances[0]))
+{% endhighlight %}
+
+#Testing `insert` function
+
+Testing `insert` is somewhat similar to testing `fit` because what we have to ensure are dimensions and sample sizes. Following assertions should hold true after fitting the LSHFores.
+{% highlight python %}
+    # Insert wrong dimension
+    assert_raises(ValueError, lshf.insert,
+                  np.random.randn(dim-1))
+    # Insert 2D array
+    assert_raises(ValueError, lshf.insert,
+                  np.random.randn(dim, 2))
+
+    lshf.insert(np.random.randn(dim))
+
+    # size of _input_array = samples + 1 after insertion
+    assert_equal(lshf._input_array.shape[0], samples+1)
+    # size of _original_indices[1] = samples + 1
+    assert_equal(lshf._original_indices.shape[1], samples+1)
+    # size of _trees[1] = samples + 1
+    assert_equal(lshf._trees.shape[1], samples+1)
 {% endhighlight %}
