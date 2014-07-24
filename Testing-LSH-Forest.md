@@ -3,7 +3,7 @@ There are two types of tests to perform in order to ensure the correct functiona
 1. Tests for individual functions of the LSHForest class.
 2. Tests for accuracy variation with parameters of implementation.
 
-scikit-learn provides a nice set testing tools for this task. It is elaborated in the [utilities for developers](http://scikit-learn.org/stable/developers/utilities.html) section. I have used following assertions which were imported from `sklearn.utils.testing`. Note that `numpy` as import as `np`.
+scikit-learn provides a nice set testing tools for this task. It is elaborated in the [utilities for developers](http://scikit-learn.org/stable/developers/utilities.html) section. I have used following assertions which were imported from `sklearn.utils.testing`. Note that `numpy` as imported as `np`.
 
 1. `assert_array_equal` - Compares each element in an array.
 2. `assert_equal` - Compares two values.
@@ -84,7 +84,7 @@ Suppose `distances` is the returned distances from the `kneighbors` function whe
     assert_array_equal(distances[0], np.sort(distances[0]))
 {% endhighlight %}
 
-#Testing `insert` function
+### Testing `insert` function
 
 Testing `insert` is somewhat similar to testing `fit` because what we have to ensure are dimensions and sample sizes. Following assertions should hold true after fitting the LSHFores.
 {% highlight python %}
@@ -104,3 +104,44 @@ Testing `insert` is somewhat similar to testing `fit` because what we have to en
     # size of _trees[1] = samples + 1
     assert_equal(lshf._trees.shape[1], samples+1)
 {% endhighlight %}
+
+## Testing for accuracy variation with parameters
+
+The accuracy of the results obtained from the queries depends on two major parameters.
+
+1. c value - `c`.
+2. number of trees - `n_trees`.
+
+Separate tests have been written to ensure that the accuracy variation is correct with these parameter variation.
+
+### Testing accuracy against the `c` variation
+
+Accuracy should be in an increasing order as the value of `c` is raised. Here, the average accuracy is calculated for different `c` values. 
+{% highlight python %}
+    c_values = np.array([10, 50, 250])
+{% endhighlight %}
+Then the calculated accuracy values of each `c` value is stored in an array. Following assertion should hold true in order to make sure that, higher the `c` value, higher the accuracy.
+{% highlight python %}
+    # Sorted accuracies should be equal to original accuracies
+    assert_array_equal(accuracies, np.sort(accuracies))
+{% endhighlight %}
+
+### Testing accuracy against `n_trees` variation
+
+This is as almost same as the above test. First `n_trees` are stored in the ascending order.
+{% highlight python %}
+    n_trees = np.array([1, 10, 100])
+{% endhighlight %}
+After calculating average accuracies, the assertion is performed.
+{% highlight python %}
+    # Sorted accuracies should be equal to original accuracies
+    assert_array_equal(accuracies, np.sort(accuracies))
+{% endhighlight %}
+
+## What is left
+
+In addition to the above tests, precision should also be tested against `c` values and `n_trees`. But it has already been tested in the prototyping stage and those tests consume a reasonably large amount of time which makes them unable to be performed in the scikit-learn test suit. Therefore, a separate benchmark will be done on this topic.
+
+## About Nose
+
+As provided in the guidelines scikit-learn [contributors' page](http://scikit-learn.org/stable/developers/), [Nose](http://nose.readthedocs.org/en/latest/index.html) testing framework has been used to automate the testing process.
