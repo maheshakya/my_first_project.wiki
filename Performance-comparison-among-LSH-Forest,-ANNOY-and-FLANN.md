@@ -8,3 +8,8 @@ Synthetic datasets of different sizes (varying `n_samples` and `n_features`) are
 2. Accuracy of nearest neighbors queries with their query times.
 
 Python code used for this evaluation can be found in this [Gist](https://gist.github.com/maheshakya/b7bcf915c9d5bab89d8d).
+
+## Results
+
+For each dataset, two graphs were plotted according to the measures describe in the above section.
+![n_sample=1000, n_features=100](https://docs.google.com/drawings/d/1PqPDygNOpIIicm4YEdN5FwLgECzPSa2toAsGsczIUP0/pub?w=960&h=720)
