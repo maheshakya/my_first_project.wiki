@@ -12,4 +12,12 @@ Python code used for this evaluation can be found in this [Gist](https://gist.gi
 ## Results
 
 For each dataset, two graphs were plotted according to the measures describe in the above section.
-![n_sample=1000, n_features=100](https://docs.google.com/drawings/d/1PqPDygNOpIIicm4YEdN5FwLgECzPSa2toAsGsczIUP0/pub?w=960&h=720)
+![n_samples=1000, n_features=100](https://docs.google.com/drawings/d/1PqPDygNOpIIicm4YEdN5FwLgECzPSa2toAsGsczIUP0/pub?w=960&h=720)
+![n_samples=1000, n_features=500](https://docs.google.com/drawings/d/1v7mtz_xC_9njA-d3rzUYYfbJrzKr0kX5-sBfVOj-yCs/pub?w=960&h=720)
+![n_samples=6000, n_features=3000](https://docs.google.com/drawings/d/1gl65_N8mKJPGFardWwUt-8WXtqYbIeJM2jbAuk5qKJg/pub?w=960&h=720)
+![n_samples=10000, n_features=100](https://docs.google.com/drawings/d/1GIIjyHOG03WxNOEHhF4p19uP_9JZ9ctyYRRJp2HvCp4/pub?w=960&h=720)
+![n_samples=10000, n_features=500](https://docs.google.com/drawings/d/1DFA6i-s661Liplq_lysUyz0KvIH4CnByA5jsEuCw7ig/pub?w=960&h=720)
+![n_samples=10000, n_features=1000](https://docs.google.com/drawings/d/14ta-LAR9KdPRaTDDJgKWYHpPsVhqvxCs9rjwHStbRz0/pub?w=960&h=720)
+![n_samples=10000, n_features=6000](https://docs.google.com/drawings/d/1KoQ3wXMb-rm4ZGW8d2mMGCcsvxGPU1lgSJTCA0IbRec/pub?w=960&h=720)
+![n_samples=50000, n_features=5000](https://docs.google.com/drawings/d/1RIr-jf818iQIIaOOi5C_sX87ynAR6cBVI1FF25Wbq9o/pub?w=960&h=720)
+![n_samples=100000, n_features=1000](https://docs.google.com/drawings/d/1onzy44K6Yk4CcX4msTGLJK61UFNOqkkEzZLH3yZrKtY/pub?w=960&h=720)
