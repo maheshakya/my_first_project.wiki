@@ -11,7 +11,7 @@ Python code used for this evaluation can be found in this [Gist](https://gist.gi
 
 ## Results
 
-For each dataset, two graphs were plotted according to the measures describe in the above section.
+For each dataset, two graphs have been plotted according to the measures expressed in the above section.
 ![n_samples=1000, n_features=100](https://docs.google.com/drawings/d/1PqPDygNOpIIicm4YEdN5FwLgECzPSa2toAsGsczIUP0/pub?w=960&h=720)
 ![n_samples=1000, n_features=500](https://docs.google.com/drawings/d/1v7mtz_xC_9njA-d3rzUYYfbJrzKr0kX5-sBfVOj-yCs/pub?w=960&h=720)
 ![n_samples=6000, n_features=3000](https://docs.google.com/drawings/d/1gl65_N8mKJPGFardWwUt-8WXtqYbIeJM2jbAuk5qKJg/pub?w=960&h=720)
@@ -21,3 +21,4 @@ For each dataset, two graphs were plotted according to the measures describe in 
 ![n_samples=10000, n_features=6000](https://docs.google.com/drawings/d/1KoQ3wXMb-rm4ZGW8d2mMGCcsvxGPU1lgSJTCA0IbRec/pub?w=960&h=720)
 ![n_samples=50000, n_features=5000](https://docs.google.com/drawings/d/1RIr-jf818iQIIaOOi5C_sX87ynAR6cBVI1FF25Wbq9o/pub?w=960&h=720)
 ![n_samples=100000, n_features=1000](https://docs.google.com/drawings/d/1onzy44K6Yk4CcX4msTGLJK61UFNOqkkEzZLH3yZrKtY/pub?w=960&h=720)
+It is evident that index building times of LSH Forest and FLANN are almost incomparable to that of Annoy for almost all the datasets. Moreover, for larger datasets, LSH Forest outperforms Annoy at large margins with respect to accuracy and query speed. Observations from these graphs prove that LSH Forest is competitive with FLANN for large datasets.
