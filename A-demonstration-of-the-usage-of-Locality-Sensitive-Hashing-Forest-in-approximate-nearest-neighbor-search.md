@@ -1,0 +1,1 @@
+This is a demonstration to explain how to use the approximate nearest neighbor search implementation using locality sensitive hashing in [scikit-learn](http://scikit-learn.org/stable/) and to illustrate the behavior of the nearest neighbor queries as the parameters vary.
