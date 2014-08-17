@@ -77,3 +77,35 @@ for i, n_candidates in enumerate(n_candidates_values):
 
     accuracies_c[i] = accuracies_c[i]/float(n_iter)
 {% endhighlight %}
+You can get a clear view of the behavior of queries from the following plots.
+![accuracies_c_l](https://docs.google.com/drawings/d/1NLa73eY1JDspoYBWW5bYl0JPoXTyA64JZWunQ4JYVO8/pub?w=960&h=720)
+
+The next experiment demonstrates the behavior of queries for different database sizes (`n_samples`).
+{% highlight python %}
+# Initialize the range of `n_samples`
+n_samples_values = [10, 100, 1000, 10000, 100000]
+average_times = []
+# Calculate the average query time
+for n_samples in n_samples_values:
+    X, labels_true = make_blobs(n_samples=n_samples, n_features=10,
+                                centers=10, cluster_std=5,
+                                random_state=0)
+    # Initialize LSHForest for queries of a single neighbor
+    lshf = LSHForest(n_candidates=1000, n_neighbors=1)
+    lshf.fit(X)
+
+    average_time = 0
+
+    for i in range(n_iter):
+        query = X[rng.randint(0, n_samples)]
+        t0 = time.time()
+        approx_neighbors = lshf.kneighbors(query,
+                                           return_distance=False)[0]
+        T = time.time() - t0
+        average_time = average_time + T
+
+    average_time = average_time/float(n_iter)
+    average_times.append(average_time)
+{% endhighlight %}
+`n_samples` space is defined as [10, 100, 1000, 10000, 100000]. Query time for a single neighbor is measure for these different values of `n_samples`.
+![query_time_vs_n_samples](https://docs.google.com/drawings/d/1KZwjo9Cx33kK-kTNayAT-eb79TPCbvX-kidyoPO7VJA/pub?w=960&h=720)
