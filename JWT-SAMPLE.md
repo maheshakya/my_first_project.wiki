@@ -25,10 +25,10 @@ Here we use WSO2 Identity server as the authorization server.
 
 1) Download and unzip the latest version of the WSO2 Identity Server from http://wso2.com/products/identity-server.
 
-2) Add JWTAccessTokenBuilder/target/JWTAccessTokenBuilder-1.0.0-SNAPSHOT.jar to {IS_HOME}/repository/components/lib folder.
+2) Add JWTAccessTokenBuilder/target/JWTAccessTokenBuilder-1.0.0-SNAPSHOT.jar into {IS_HOME}/repository/components/lib folder.
 
 3) Add the following property in <IS_HOME>/repository/conf/identity/identity.xml under oauth tag:
-"<IdentityOAuthTokenGenerator>com.wso2.jwt.token.builder.JWTAccessTokenBuilder</IdentityOAuthTokenGenerator>"
+"\<IdentityOAuthTokenGenerator\>com.wso2.jwt.token.builder.JWTAccessTokenBuilder\</IdentityOAuthTokenGenerator\>"
 
 4) Using the sso-agent-sample/target/travelocity.com.war, configure the single sign-on web app as indicated in this
 document:
